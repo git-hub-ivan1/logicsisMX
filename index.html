@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logicsis MX | Desarrollo de Software Profesional</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#050816;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    .background-glow{
+      position:fixed;
+      inset:0;
+      background:
+      radial-gradient(circle at top left, rgba(0,153,255,.18), transparent 35%),
+      radial-gradient(circle at bottom right, rgba(0,102,255,.12), transparent 35%),
+      #050816;
+      z-index:-2;
+    }
+
+    .navbar{
+      position:fixed;
+      top:0;
+      width:100%;
+      z-index:1000;
+      backdrop-filter:blur(18px);
+      background:rgba(5,8,22,.75);
+      border-bottom:1px solid rgba(255,255,255,.05);
+    }
+
+    .nav-container{
+      max-width:1300px;
+      margin:auto;
+      padding:22px 30px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      font-size:2rem;
+      font-weight:900;
+      letter-spacing:1px;
+    }
+
+    .logo span{
+      color:#00bfff;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:30px;
+    }
+
+    .nav-links a{
+      color:#dbeafe;
+      text-decoration:none;
+      font-weight:500;
+      transition:.3s;
+    }
+
+    .nav-links a:hover{
+      color:#00bfff;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      position:relative;
+      padding:140px 30px 80px;
+    }
+
+    .hero-container{
+      max-width:1300px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:70px;
+      align-items:center;
+    }
+
+    .badge{
+      display:inline-block;
+      background:rgba(0,191,255,.1);
+      border:1px solid rgba(0,191,255,.3);
+      padding:12px 20px;
+      border-radius:999px;
+      color:#7dd3fc;
+      margin-bottom:25px;
+      font-size:.95rem;
+    }
+
+    .hero h1{
+      font-size:5.5rem;
+      line-height:1;
+      font-weight:900;
+      margin-bottom:25px;
+    }
+
+    .hero h1 span{
+      color:#00bfff;
+    }
+
+    .hero p{
+      color:#cbd5e1;
+      font-size:1.25rem;
+      line-height:1.8;
+      margin-bottom:40px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,#00bfff,#0066ff);
+      color:white;
+      padding:18px 34px;
+      border-radius:18px;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow:0 15px 40px rgba(0,119,255,.35);
+      transition:.35s;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-4px);
+      box-shadow:0 25px 50px rgba(0,119,255,.5);
+    }
+
+    .btn-secondary{
+      border:1px solid rgba(255,255,255,.15);
+      color:white;
+      padding:18px 34px;
+      border-radius:18px;
+      text-decoration:none;
+      transition:.35s;
+    }
+
+    .btn-secondary:hover{
+      border-color:#00bfff;
+      background:rgba(255,255,255,.03);
+    }
+
+    .banner-card{
+      position:relative;
+      background:linear-gradient(145deg,rgba(12,20,42,.9),rgba(10,14,28,.95));
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:35px;
+      padding:40px;
+      overflow:hidden;
+      box-shadow:0 30px 80px rgba(0,0,0,.45);
+    }
+
+    .banner-card::before{
+      content:"";
+      position:absolute;
+      width:250px;
+      height:250px;
+      background:rgba(0,153,255,.18);
+      border-radius:50%;
+      top:-60px;
+      right:-60px;
+      filter:blur(20px);
+    }
+
+    .services-mini{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      position:relative;
+      z-index:2;
+    }
+
+    .mini-box{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:24px;
+      padding:25px;
+      transition:.35s;
+    }
+
+    .mini-box:hover{
+      transform:translateY(-6px);
+      border-color:#00bfff;
+      background:rgba(0,191,255,.08);
+    }
+
+    .mini-box h3{
+      margin:15px 0 10px;
+      font-size:1.15rem;
+    }
+
+    .mini-box p{
+      color:#94a3b8;
+      font-size:.95rem;
+      line-height:1.6;
+    }
+
+    .section{
+      padding:120px 30px;
+    }
+
+    .container{
+      max-width:1300px;
+      margin:auto;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .section-title h2{
+      font-size:3.5rem;
+      margin-bottom:18px;
+      font-weight:900;
+    }
+
+    .section-title p{
+      color:#94a3b8;
+      max-width:800px;
+      margin:auto;
+      font-size:1.1rem;
+      line-height:1.8;
+    }
+
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+      gap:30px;
+    }
+
+    .service-card{
+      background:linear-gradient(145deg,rgba(15,23,42,.9),rgba(8,12,22,.95));
+      border:1px solid rgba(255,255,255,.05);
+      border-radius:30px;
+      padding:40px 35px;
+      transition:.4s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .service-card:hover{
+      transform:translateY(-12px);
+      border-color:#00bfff;
+      box-shadow:0 30px 60px rgba(0,102,255,.2);
+    }
+
+    .service-card .icon{
+      font-size:4rem;
+      margin-bottom:25px;
+    }
+
+    .service-card h3{
+      font-size:1.7rem;
+      margin-bottom:18px;
+    }
+
+    .service-card p{
+      color:#94a3b8;
+      line-height:1.8;
+    }
+
+    .idea-section{
+      background:linear-gradient(145deg,rgba(0,119,255,.12),rgba(0,191,255,.05));
+      border:1px solid rgba(0,191,255,.15);
+      border-radius:40px;
+      padding:70px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+
+    .idea-section h2{
+      font-size:4rem;
+      font-weight:900;
+      margin-bottom:25px;
+    }
+
+    .idea-section h2 span{
+      color:#00bfff;
+    }
+
+    .idea-section p{
+      color:#cbd5e1;
+      line-height:1.9;
+      margin-bottom:35px;
+      font-size:1.1rem;
+    }
+
+    .idea-box{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:24px;
+      padding:24px;
+      margin-bottom:18px;
+    }
+
+    .idea-box h3{
+      margin-bottom:10px;
+    }
+
+    .idea-box p{
+      margin:0;
+      font-size:.95rem;
+      color:#94a3b8;
+    }
+
+    .form-card{
+      background:rgba(8,15,28,.95);
+      border:1px solid rgba(255,255,255,.05);
+      border-radius:35px;
+      padding:45px;
+      box-shadow:0 30px 60px rgba(0,0,0,.35);
+    }
+
+    .form-card h3{
+      font-size:2rem;
+      margin-bottom:15px;
+    }
+
+    .form-card p{
+      color:#94a3b8;
+      margin-bottom:30px;
+    }
+
+    .form-group{
+      margin-bottom:20px;
+    }
+
+    .form-control{
+      width:100%;
+      background:#0f172a;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px;
+      padding:18px 20px;
+      color:white;
+      outline:none;
+      transition:.3s;
+      font-size:1rem;
+    }
+
+    .form-control:focus{
+      border-color:#00bfff;
+      box-shadow:0 0 0 4px rgba(0,191,255,.1);
+    }
+
+    textarea.form-control{
+      resize:none;
+      min-height:140px;
+    }
+
+    .submit-btn{
+      width:100%;
+      border:none;
+      cursor:pointer;
+      background:linear-gradient(135deg,#00bfff,#0059ff);
+      padding:20px;
+      border-radius:18px;
+      color:white;
+      font-size:1rem;
+      font-weight:700;
+      transition:.35s;
+    }
+
+    .submit-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 20px 40px rgba(0,102,255,.35);
+    }
+
+    footer{
+      border-top:1px solid rgba(255,255,255,.05);
+      padding:40px 30px;
+      text-align:center;
+      color:#64748b;
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(50px);
+      transition:1s;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @media(max-width:992px){
+      .hero-container,
+      .idea-section{
+        grid-template-columns:1fr;
+      }
+
+      .hero h1{
+        font-size:4rem;
+      }
+
+      .idea-section h2{
+        font-size:3rem;
+      }
+
+      .nav-links{
+        display:none;
+      }
+    }
+
+    @media(max-width:600px){
+      .hero h1{
+        font-size:3rem;
+      }
+
+      .services-mini{
+        grid-template-columns:1fr;
+      }
+
+      .section-title h2{
+        font-size:2.4rem;
+      }
+
+      .idea-section{
+        padding:40px 25px;
+      }
+
+      .form-card{
+        padding:30px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="background-glow"></div>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">LOGICSIS <span>MX</span></div>
+
+      <div class="nav-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#ideas">Ideas</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-container">
+
+      <div class="reveal">
+        <div class="badge">
+          Desarrollo de Software Profesional en México
+        </div>
+
+        <h1>
+          TRANSFORMA TU NEGOCIO CON <span>TECNOLOGÍA</span>
+        </h1>
+
+        <p>
+          Creamos soluciones empresariales modernas para puntos de venta,
+          farmacias, purificadoras y software personalizado.
+          Automatiza procesos, incrementa ventas y mejora el control de tu empresa.
+        </p>
+        </p>
+        <div class="hero-buttons">
+          <a href="#contacto" class="btn-primary">Solicitar Cotización</a>
+          <a href="#servicios" class="btn-secondary">Nuestros Servicios</a>
+        </div>
+      </div>
+
+      <div class="banner-card reveal">
+        <div class="services-mini">
+
+          <div class="mini-box">
+            <div style="font-size:2.5rem;">🛒</div>
+            <h3>Puntos de Venta</h3>
+            <p>Ventas, tickets, inventario y administración.</p>
+          </div>
+
+          <div class="mini-box">
+            <div style="font-size:2.5rem;">💊</div>
+            <h3>Farmacias</h3>
+            <p>Medicamentos, recetas y control de caducidades.</p>
+          </div>
+
+          <div class="mini-box">
+            <div style="font-size:2.5rem;">💧</div>
+            <h3>Purificadoras</h3>
+            <p>Pedidos, rutas y reparto de garrafones.</p>
+          </div>
+
+          <div class="mini-box">
+            <div style="font-size:2.5rem;">⚡</div>
+            <h3>Software a Medida</h3>
+            <p>Desarrollo profesional personalizado.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" id="servicios">
+    <div class="container">
+
+      <div class="section-title reveal">
+        <h2>Nuestros Servicios</h2>
+        <p>
+          Diseñamos sistemas modernos y eficientes enfocados en automatizar procesos,
+          mejorar el control administrativo y aumentar la productividad.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card reveal">
+          <div class="icon">🛒</div>
+          <h3>Punto de Venta</h3>
+          <p>
+            Sistemas completos para ventas, inventarios, tickets,
+            reportes y administración empresarial.
+          </p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="icon">💊</div>
+          <h3>Farmacias</h3>
+          <p>
+            Gestión de medicamentos, control de recetas,
+            caducidades y ventas rápidas.
+          </p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="icon">💧</div>
+          <h3>Purificadoras</h3>
+          <p>
+            Administración de pedidos, clientes,
+            reparto y control de garrafones.
+          </p>
+        </div>
+
+        <div class="service-card reveal">
+          <div class="icon">🚀</div>
+          <h3>Software a Medida</h3>
+          <p>
+            Soluciones empresariales personalizadas
+            adaptadas a tu negocio.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ideas">
+    <div class="container">
+
+      <div class="idea-section reveal">
+
+        <div>
+          <h2>¿Cuál es tu próxima <span>idea?</span></h2>
+
+          <p>
+            En Logicsis MX convertimos ideas en sistemas reales.
+            Si tienes un proyecto o quieres digitalizar tu negocio,
+            podemos ayudarte a desarrollar la solución perfecta.
+          </p>
+
+          <div class="idea-box">
+            <h3>💡 Cuéntanos tu idea</h3>
+            <p>Analizamos tu proyecto y lo hacemos realidad.</p>
+          </div>
+
+          <div class="idea-box">
+            <h3>⚙️ Desarrollo Personalizado</h3>
+            <p>Software adaptado completamente a tu empresa.</p>
+          </div>
+
+          <div class="idea-box">
+            <h3>🚀 Impulsa tu negocio</h3>
+            <p>Automatiza procesos y mejora productividad.</p>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Déjanos tus datos</h3>
+          <p>
+            Escríbenos y nos pondremos en contacto contigo.
+          </p>
+
+          <form id="contactForm">
+
+            <div class="form-group">
+              <input type="text" class="form-control" placeholder="Nombre completo" required>
+            </div>
+
+            <div class="form-group">
+              <input type="email" class="form-control" placeholder="Correo electrónico" required>
+            </div>
+
+            <div class="form-group">
+              <input type="tel" class="form-control" placeholder="Número telefónico" required>
+            </div>
+
+            <div class="form-group">
+              <textarea class="form-control" placeholder="Cuéntanos tu proyecto..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              Solicitar Información
+            </button>
+
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contacto">
+    <div class="container">
+
+      <div class="section-title reveal">
+        <h2>Contáctanos</h2>
+        <p>
+          Estamos listos para ayudarte a transformar tu negocio con tecnología.
+        </p>
+      </div>
+
+      <div class="form-card reveal" style="max-width:800px;margin:auto;">
+
+        <form>
+
+          <div class="form-group">
+            <input type="text" class="form-control" placeholder="Nombre completo">
+          </div>
+
+          <div class="form-group">
+            <input type="email" class="form-control" placeholder="Correo electrónico">
+          </div>
+
+          <div class="form-group">
+            <input type="tel" class="form-control" placeholder="Número telefónico">
+          </div>
+
+          <div class="form-group">
+            <select class="form-control">
+              <option>Punto de Venta</option>
+              <option>Sistema para Farmacia</option>
+              <option>Sistema para Purificadora</option>
+              <option>Software a Medida</option>
+            </select>
+          </div>
+
+          <button class="submit-btn">
+            Enviar Solicitud
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <h2 style="font-size:2rem;font-weight:900;color:white;margin-bottom:10px;">
+      LOGICSIS <span style="color:#00bfff;">MX</span>
+    </h2>
+
+    <p>
+      Desarrollo de software profesional para empresas y negocios.
+    </p>
+
+    <p style="margin-top:20px;font-size:.9rem;">
+      © 2026 Logicsis MX. Todos los derechos reservados.
+    </p>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+
+    function revealOnScroll(){
+      reveals.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+
+        if(elementTop < windowHeight - 100){
+          el.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    const form = document.getElementById('contactForm');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+
+      alert('Gracias por contactarnos. Muy pronto nos comunicaremos contigo.');
+
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
